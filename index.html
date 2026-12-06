@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRAME | Short Dramas</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #09090d;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding-bottom: 85px;
+}
+
+header {
+  padding: 22px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.tagline {
+  color: #999;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.search {
+  background: #202027;
+  border: 1px solid #333;
+  border-radius: 20px;
+  padding: 10px;
+  color: white;
+  width: 115px;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 22px 18px 14px;
+}
+
+.categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 0 18px;
+}
+
+.categories button {
+  background: #202027;
+  color: white;
+  border: 1px solid #393942;
+  padding: 9px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.categories button.active {
+  background: #8154bd;
+  border-color: #8154bd;
+}
+
+.featured {
+  margin: 20px 18px;
+  height: 340px;
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    linear-gradient(0deg, #08080c, transparent 85%),
+    linear-gradient(135deg, #633b75, #19152c 55%, #a45b79);
+}
+
+.tag {
+  background: #a477d6;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+
+.featured h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.featured p {
+  color: #ddd;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.play {
+  background: white;
+  color: black;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  width: fit-content;
+}
+
+.drama-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 0 18px;
+}
+
+.drama {
+  min-width: 0;
+}
+
+.poster {
+  height: 215px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 54px;
+  position: relative;
+  overflow: hidden;
+}
+
+.poster span {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-size: 10px;
+  background: #0009;
+  padding: 5px 8px;
+  border-radius: 12px;
+}
+
+.drama h3 {
+  font-size: 14px;
+  margin-top: 9px;
+}
+
+.drama p {
+  color: #999;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.save {
+  background: transparent;
+  color: #c39ae9;
+  border: 1px solid #655078;
+  padding: 7px 10px;
+  border-radius: 7px;
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #14141b;
+  border-top: 1px solid #30303a;
+  display: flex;
+  justify-content: space-around;
+  padding: 14px 5px;
+  z-index: 5;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 11px;
+}
+
+nav button.active {
+  color: #c39ae9;
+}
+
+nav span {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+#message {
+  text-align: center;
+  color: #aaa;
+  padding: 35px 15px;
+  display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">FRAME.</div>
+    <div class="tagline">Every story deserves a frame.</div>
+  </div>
+  <input class="search" id="search" placeholder="Search..." oninput="render()">
+</header>
+
+<h2>Explore genres</h2>
+
+<div class="categories">
+  <button class="active" onclick="category('All',this)">For You</button>
+  <button onclick="category('Romance',this)">Romance</button>
+  <button onclick="category('Fantasy',this)">Fantasy</button>
+  <button onclick="category('Mystery',this)">Mystery</button>
+  <button onclick="category('Thriller',this)">Thriller</button>
+  <button onclick="category('Drama',this)">Drama</button>
+</div>
+
+<section class="featured">
+  <div class="tag">FEATURED DRAMA</div>
+  <h1>THE LAST PROMISE</h1>
+  <p>A story of love, secrets and second chances.</p>
+  <button class="play" onclick="alert('Episode preview coming soon!')">
+    ▶ Watch now
+  </button>
+</section>
+
+<h2 id="sectionTitle">Trending dramas</h2>
+
+<div class="drama-list" id="dramas"></div>
+
+<div id="message">No dramas found.</div>
+
+<nav>
+  <button class="active" onclick="page('Home',this)">
+    <span>⌂</span>Home
+  </button>
+  <button onclick="page('Discover',this)">
+    <span>⌕</span>Discover
+  </button>
+  <button onclick="page('My List',this)">
+    <span>♡</span>My List
+  </button>
+  <button onclick="page('Profile',this)">
+    <span>♙</span>Profile
+  </button>
+</nav>
+
+<script>
+const stories = [
+  {title:"The Last Promise",genre:"Romance",emoji:"🌹",color:"linear-gradient(140deg,#662e50,#211326)",episodes:12},
+  {title:"Kingdom of Ashes",genre:"Fantasy",emoji:"🏰",color:"linear-gradient(140deg,#60402e,#171c36)",episodes:10},
+  {title:"Behind Closed Doors",genre:"Mystery",emoji:"🔍",color:"linear-gradient(140deg,#263c53,#111522)",episodes:8},
+  {title:"Midnight Secrets",genre:"Thriller",emoji:"🌙",color:"linear-gradient(140deg,#29294f,#12121e)",episodes:15},
+  {title:"A Second Chance",genre:"Drama",emoji:"🦋",color:"linear-gradient(140deg,#805064,#282039)",episodes:9},
+  {title:"The Hidden Crown",genre:"Fantasy",emoji:"👑",color:"linear-gradient(140deg,#75532b,#241a32)",episodes:11}
+];
+
+let selectedCategory = "All";
+let currentPage = "Home";
+let saved = [];
+
+function render() {
+  let search = document.getElementById("search").value.toLowerCase();
+
+  let filtered = stories.filter(s => {
+    let matchesCategory = selectedCategory === "All" || s.genre === selectedCategory;
+    let matchesSearch = s.title.toLowerCase().includes(search) || s.genre.toLowerCase().includes(search);
+    let matchesSaved = currentPage !== "My List" || saved.includes(s.title);
+    return matchesCategory && matchesSearch && matchesSaved;
+  });
+
+  if(currentPage === "Profile") {
+    document.getElementById("dramas").innerHTML = "";
+    document.getElementById("sectionTitle").textContent = "Your profile";
+    document.getElementById("message").style.display = "block";
+    document.getElementById("message").textContent = "Welcome to FRAME! Your viewing journey starts here.";
+    return;
+  }
+
+  document.getElementById("sectionTitle").textContent =
+    currentPage === "My List" ? "Your saved dramas" :
+    currentPage === "Discover" ? "Discover dramas" : "Trending dramas";
+
+  document.getElementById("message").style.display = filtered.length ? "none" : "block";
+
+  document.getElementById("dramas").innerHTML = filtered.map(s => `
+    <div class="drama">
+      <div class="poster" style="background:${s.color}">
+        ${s.emoji}
+        <span>${s.episodes} Episodes</span>
+      </div>
+      <h3>${s.title}</h3>
+      <p>${s.genre} · Short Drama</p>
+      <button class="save" onclick="toggleSave('${s.title}')">
+        ${saved.includes(s.title) ? "♥ Saved" : "♡ Add to list"}
+      </button>
+    </div>
+  `).join("");
+}
+
+function category(name,button) {
+  selectedCategory = name;
+  document.querySelectorAll(".categories button").forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+  render();
+}
+
+function toggleSave(title) {
+  if(saved.includes(title)) {
+    saved = saved.filter(s => s !== title);
+  } else {
+    saved.push(title);
+  }
+  render();
+}
+
+function page(name,button) {
+  currentPage = name;
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+  selectedCategory = "All";
+  document.querySelectorAll(".categories button").forEach((b,i) => b.classList.toggle("active",i===0));
+  document.getElementById("search").value = "";
+  document.querySelector(".featured").style.display = name === "Home" ? "flex" : "none";
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
