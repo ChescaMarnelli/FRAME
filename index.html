@@ -345,5 +345,15 @@ function page(name,button) {
 render();
 </script>
 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("FRAME is ready!"))
+      .catch(error => console.log("Service Worker error:", error));
+  });
+}
+</script>
+
 </body>
 </html>
