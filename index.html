@@ -429,6 +429,9 @@ async function registerFrame() {
 function render() {
   let search = document.getElementById("search").value.toLowerCase();
   if (currentPage === "Premium") {
+    const premiumStatus = window.frameUser
+  ? (window.framePremium ? "PREMIUM MEMBER" : "FREE MEMBER")
+  : "NOT LOGGED IN";
     document.getElementById("sectionTitle").textContent = "";
     document.getElementById("dramas").innerHTML = "";
     document.getElementById("message").style.display = "block";
@@ -451,6 +454,9 @@ function render() {
           color:white;
         ">
           <h2 style="margin:0 0 15px;">PREMIUM MEMBERSHIP</h2>
+          <p style="color:#c39ae9;margin-bottom:15px;">
+  ${premiumStatus}
+</p>
 
           <h1 style="font-size:42px;color:#d6b56d;">₱99</h1>
           <p>/ month</p>
