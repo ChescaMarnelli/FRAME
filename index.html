@@ -416,6 +416,16 @@ async function registerFrame() {
     alert(error.message);
   }
 }
+  async function logoutFrame() {
+  try {
+    await window.frameAuth.signOut(window.frameAuth.auth);
+    alert("You have successfully logged out of FRAME!");
+    openAuth();
+    showLogin();
+  } catch (error) {
+    alert(error.message);
+  }
+  }
 function render() {
   let search = document.getElementById("search").value.toLowerCase();
 done
@@ -484,7 +494,27 @@ done
     document.getElementById("dramas").innerHTML = "";
     document.getElementById("sectionTitle").textContent = "Your profile";
     document.getElementById("message").style.display = "block";
-    document.getElementById("message").textContent = "Welcome to FRAME! Your viewing journey starts here.";
+
+    document.getElementById("message").innerHTML = `
+      <div style="padding:25px 20px;">
+        <h1 style="margin-bottom:15px;">♙ FRAME PROFILE</h1>
+
+        <p style="color:#aaa;margin-bottom:20px;">
+          Welcome to your FRAME account.
+        </p>
+
+        <button onclick="logoutFrame()" style="
+          background:#8154bd;
+          color:white;
+          border:0;
+          padding:13px 30px;
+          border-radius:9px;
+          font-weight:bold;
+        ">
+          LOG OUT
+        </button>
+      </div>
+    `;
     return;
   }
 
