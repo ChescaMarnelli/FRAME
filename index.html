@@ -632,11 +632,33 @@ import {
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   window.frameUser = user;
+  window.framePremium = false;
 
   if (user) {
     console.log("FRAME user logged in:", user.email);
+
+    try {
+      const userRef = doc(db, "users", user.uid);
+      const userSnap = await getDoc(userRef);
+
+      if (userSnap.exists()) {
+        window.framePremium = userSnap.data().isPremium === true;
+      } else {
+        await setDoc(userRef, {
+          email: user.email,
+          isPremium: false,
+          createdAt: new Date()
+        });
+      }
+
+      console.log("FRAME Premium:", window.framePremium);
+
+    } catch (error) {
+      console.error("Firestore error:", error);
+    }
+
   } else {
     console.log("No user logged in.");
   }
@@ -645,7 +667,6 @@ onAuthStateChanged(auth, (user) => {
     render();
   }
 });
-
   window.frameAuth = {
     auth,
     createUserWithEmailAndPassword,
