@@ -278,8 +278,63 @@ let selectedCategory = "All";
 let currentPage = "Home";
 let saved = [];
 
+
 function render() {
   let search = document.getElementById("search").value.toLowerCase();
+
+  if (currentPage === "Premium") {
+    document.getElementById("sectionTitle").textContent = "";
+    document.getElementById("dramas").innerHTML = "";
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("message").innerHTML = `
+      <div style="padding:20px; max-width:600px; margin:auto;">
+        <h1 style="color:#d6b56d; margin-bottom:12px;">
+          ✦ FRAME PREMIUM
+        </h1>
+
+        <p style="margin-bottom:30px;">
+          Experience dramas without interruptions.
+        </p>
+
+        <div style="
+          background:#1c1c1c;
+          border:1px solid #b89b5c;
+          border-radius:18px;
+          padding:25px 20px;
+          color:white;
+        ">
+          <h2 style="margin:0 0 15px;">PREMIUM MEMBERSHIP</h2>
+
+          <h1 style="font-size:42px;color:#d6b56d;">₱99</h1>
+          <p>/ month</p>
+
+          <hr style="margin:20px 0;border-color:#444;">
+
+          <p>✓ Ad-free viewing</p>
+          <p>✓ Unlimited drama entertainment</p>
+          <p>✓ Exclusive FRAME experience</p>
+          <p>✓ Support original FRAME dramas</p>
+
+          <button disabled style="
+            width:100%;
+            padding:15px;
+            margin-top:25px;
+            background:#b89b5c;
+            color:black;
+            border:0;
+            border-radius:10px;
+            font-weight:bold;
+          ">COMING SOON</button>
+
+          <p style="margin-top:20px;font-size:12px;">
+            GCash · Maya · GoTyme · Cards
+          </p>
+        </div>
+      </div>
+    `;
+    return;
+  }
 
   let filtered = stories.filter(s => {
     let matchesCategory = selectedCategory === "All" || s.genre === selectedCategory;
@@ -287,72 +342,8 @@ function render() {
     let matchesSaved = currentPage !== "My List" || saved.includes(s.title);
     return matchesCategory && matchesSearch && matchesSaved;
   });
-  
-if(currentPage === "Premium") {
-  document.getElementById("sectionTitle").textContent = "";
-  document.getElementById("dramas").innerHTML = "";
 
-  document.getElementById("message").style.display = "block";
-  document.getElementById("message").innerHTML = `
-    <div style="padding:20px; max-width:600px; margin:auto;">
-
-      <h1 style="color:#d6b56d; margin-bottom:12px;">
-        ✦ FRAME PREMIUM
-      </h1>
-
-      <p style="margin-bottom:30px;">
-        Experience dramas without interruptions.
-      </p>
-
-      <div style="
-        background:#1c1c1c;
-        border:1px solid #b89b5c;
-        border-radius:18px;
-        padding:25px 20px;
-        color:white;
-      ">
-
-        <h2 style="margin:0 0 15px;">
-          PREMIUM MEMBERSHIP
-        </h2>
-
-        <h1 style="font-size:42px;color:#d6b56d;">
-          ₱99
-        </h1>
-
-        <p>/ month</p>
-
-        <hr style="margin:20px 0;border-color:#444;">
-
-        <p>✓ Ad-free viewing</p>
-        <p>✓ Unlimited drama entertainment</p>
-        <p>✓ Exclusive FRAME experience</p>
-        <p>✓ Support original FRAME dramas</p>
-
-        <button disabled style="
-          width:100%;
-          padding:15px;
-          margin-top:25px;
-          background:#b89b5c;
-          color:black;
-          border:0;
-          border-radius:10px;
-          font-weight:bold;
-        ">
-          COMING SOON
-        </button>
-
-        <p style="margin-top:20px;font-size:12px;">
-          GCash · Maya · GoTyme · Cards
-        </p>
-
-      </div>
-    </div>
-  `;
-  return;
-}
-
-  if(currentPage === "Profile") {
+  if (currentPage === "Profile") {
     document.getElementById("dramas").innerHTML = "";
     document.getElementById("sectionTitle").textContent = "Your profile";
     document.getElementById("message").style.display = "block";
