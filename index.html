@@ -576,13 +576,26 @@ function category(name,button) {
   render();
 }
 
-function toggleSave(title) {
-  if(saved.includes(title)) {
+async function toggleSave(title) {
+  if (saved.includes(title)) {
     saved = saved.filter(s => s !== title);
   } else {
     saved.push(title);
   }
+
   render();
+
+  const user = window.frameUser;
+
+  if (user && window.frameSaveList) {
+    try {
+      await window.frameSaveList(user, saved);
+      console.log("FRAME saved list updated!");
+    } catch (error) {
+      console.error("Error saving list:", error);
+      alert("Could not save your list. Please try again.");
+    }
+  }
 }
 
 function page(name,button) {
@@ -642,14 +655,23 @@ import {
     savedStories: savedStories
   }, { merge: true });
 };
+window.frameLoadList = async (user) => {
+  const userRef = doc(db, "users", user.uid);
+  const userSnap = await getDoc(userRef);
 
+  if (userSnap.exists()) {
+    return userSnap.data().savedStories || [];
+  }
+
+  return [];
+};
 onAuthStateChanged(auth, async (user) => {
   window.frameUser = user;
   window.framePremium = false;
-
+saved = [];
   if (user) {
     console.log("FRAME user logged in:", user.email);
-
+saved = await window.frameLoadList(user);
     try {
       const userRef = doc(db, "users", user.uid);
       const userSnap = await getDoc(userRef);
