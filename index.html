@@ -347,7 +347,7 @@ render();
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
+    navigator.serviceWorker.register("./sw.js")
       .then(() => console.log("FRAME is ready!"))
       .catch(error => console.log("Service Worker error:", error));
   });
