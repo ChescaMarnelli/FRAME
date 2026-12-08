@@ -330,10 +330,95 @@ function openAuth() {
 function closeAuth() {
   document.getElementById("authModal").style.display = "none";
   }
+function showLogin() {
+  document.querySelector("#authModal > div").innerHTML = `
+    <h1 style="letter-spacing:5px;">FRAME.</h1>
+    <h2 style="margin:20px 0;">LOG IN</h2>
 
+    <input id="loginEmail" type="email" placeholder="Email address"
+      style="width:100%;padding:13px;margin-bottom:12px;border-radius:8px;">
+
+    <input id="loginPassword" type="password" placeholder="Password"
+      style="width:100%;padding:13px;margin-bottom:18px;border-radius:8px;">
+
+    <button onclick="loginFrame()" style="width:100%;padding:14px;background:#8154bd;color:white;border:0;border-radius:9px;">
+      LOG IN
+    </button>
+
+    <button onclick="showRegister()" style="background:none;border:0;color:#c39ae9;margin-top:18px;">
+      Create an account
+    </button>
+
+    <button onclick="closeAuth()" style="display:block;background:none;border:0;color:#aaa;margin:15px auto;">
+      Back to browsing
+    </button>
+  `;
+}
+
+function showRegister() {
+  document.querySelector("#authModal > div").innerHTML = `
+    <h1 style="letter-spacing:5px;">FRAME.</h1>
+    <h2 style="margin:20px 0;">CREATE ACCOUNT</h2>
+
+    <input id="registerEmail" type="email" placeholder="Email address"
+      style="width:100%;padding:13px;margin-bottom:12px;border-radius:8px;">
+
+    <input id="registerPassword" type="password" placeholder="Password (at least 6 characters)"
+      style="width:100%;padding:13px;margin-bottom:18px;border-radius:8px;">
+
+    <button onclick="registerFrame()" style="width:100%;padding:14px;background:#8154bd;color:white;border:0;border-radius:9px;">
+      CREATE ACCOUNT
+    </button>
+
+    <button onclick="showLogin()" style="background:none;border:0;color:#c39ae9;margin-top:18px;">
+      Already have an account? Log in
+    </button>
+
+    <button onclick="closeAuth()" style="display:block;background:none;border:0;color:#aaa;margin:15px auto;">
+      Back to browsing
+    </button>
+  `;
+  }
+  async function loginFrame() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    await window.frameAuth.signInWithEmailAndPassword(
+      window.frameAuth.auth,
+      email,
+      password
+    );
+
+    alert("Welcome back to FRAME!");
+    closeAuth();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function registerFrame() {
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+
+  try {
+    await window.frameAuth.createUserWithEmailAndPassword(
+      window.frameAuth.auth,
+      email,
+      password
+    );
+
+    alert("Your FRAME account has been created!");
+    closeAuth();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
 function render() {
   let search = document.getElementById("search").value.toLowerCase();
-
+done
   if (currentPage === "Premium") {
     document.getElementById("sectionTitle").textContent = "";
     document.getElementById("dramas").innerHTML = "";
