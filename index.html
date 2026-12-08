@@ -612,7 +612,12 @@ if ("serviceWorker" in navigator) {
     signOut,
     onAuthStateChanged
   } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
   const firebaseConfig = {
     apiKey: "AIzaSyBbNTDMc2KetGbfTbOSZ4-LEJ73tfknJnY",
     authDomain: "frame-616db.firebaseapp.com",
@@ -625,6 +630,7 @@ if ("serviceWorker" in navigator) {
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+  const db = getFirestore(app);
 
 onAuthStateChanged(auth, (user) => {
   window.frameUser = user;
