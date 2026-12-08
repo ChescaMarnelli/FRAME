@@ -287,7 +287,28 @@ function render() {
     let matchesSaved = currentPage !== "My List" || saved.includes(s.title);
     return matchesCategory && matchesSearch && matchesSaved;
   });
+  if(currentPage === "Premium") {
+  app.innerHTML = `
+    <div style="padding:30px 20px;text-align:center;">
+      <h1>✦ FRAME PREMIUM</h1>
+      <p>Enjoy your favorite dramas without advertisements.</p>
 
+      <h2>₱99 <small>/ month</small></h2>
+
+      <p>✓ Ad-free viewing</p>
+      <p>✓ Unlimited drama entertainment</p>
+      <p>✓ Support original FRAME dramas</p>
+
+      <button disabled style="padding:14px 25px;">
+        Coming Soon
+      </button>
+
+      <p>Payment options coming soon:</p>
+      <p>GCash · Maya · GoTyme · Cards</p>
+    </div>
+  `;
+  return;
+  }
   if(currentPage === "Profile") {
     document.getElementById("dramas").innerHTML = "";
     document.getElementById("sectionTitle").textContent = "Your profile";
