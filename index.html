@@ -637,6 +637,11 @@ import {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+  window.frameSaveList = async (user, savedStories) => {
+  await setDoc(doc(db, "users", user.uid), {
+    savedStories: savedStories
+  }, { merge: true });
+};
 
 onAuthStateChanged(auth, async (user) => {
   window.frameUser = user;
