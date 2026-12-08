@@ -41,11 +41,22 @@ header {
 
 .search {
   background: #202027;
-  border: 1px solid #333;
+  border: 1px solid #393942;
   border-radius: 20px;
-  padding: 10px;
+  padding: 11px 15px;
   color: white;
-  width: 115px;
+  width: min(45vw, 220px);
+  outline: none;
+  transition: 0.2s;
+}
+
+.search:focus {
+  border-color: #8154bd;
+  box-shadow: 0 0 8px #8154bd55;
+}
+
+.search::placeholder {
+  color: #999;
 }
 
 h2 {
@@ -489,11 +500,18 @@ function render() {
   }
 
   let filtered = stories.filter(s => {
-    let matchesCategory = selectedCategory === "All" || s.genre === selectedCategory;
-    let matchesSearch = s.title.toLowerCase().includes(search) || s.genre.toLowerCase().includes(search);
-    let matchesSaved = currentPage !== "My List" || saved.includes(s.title);
-    return matchesCategory && matchesSearch && matchesSaved;
-  });
+  let matchesCategory =
+    selectedCategory === "All" || s.genre === selectedCategory;
+
+  let matchesSearch =
+    s.title.toLowerCase().includes(search) ||
+    s.genre.toLowerCase().includes(search);
+
+  let matchesSaved =
+    currentPage !== "My List" || saved.includes(s.title);
+
+  return matchesCategory && matchesSearch && matchesSaved;
+});
 
   if (currentPage === "Profile") {
   document.getElementById("dramas").innerHTML = "";
