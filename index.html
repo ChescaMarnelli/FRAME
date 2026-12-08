@@ -412,5 +412,44 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBbNTDMc2KetGbfTbOSZ4-LEJ73tfknJnY",
+    authDomain: "frame-616db.firebaseapp.com",
+    projectId: "frame-616db",
+    storageBucket: "frame-616db.firebasestorage.app",
+    messagingSenderId: "991732219177",
+    appId: "1:991732219177:web:934cb22631de0d3d210b38",
+    measurementId: "G-JJNSVRH22S"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      console.log("FRAME user logged in:", user.email);
+    } else {
+      console.log("No user logged in.");
+    }
+  });
+
+  window.frameAuth = {
+    auth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut
+  };
+</script>
+
 </body>
 </html>
