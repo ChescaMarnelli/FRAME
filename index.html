@@ -323,7 +323,13 @@ const stories = [
 let selectedCategory = "All";
 let currentPage = "Home";
 let saved = [];
+function openAuth() {
+  document.getElementById("authModal").style.display = "flex";
+}
 
+function closeAuth() {
+  document.getElementById("authModal").style.display = "none";
+  }
 
 function render() {
   let search = document.getElementById("search").value.toLowerCase();
