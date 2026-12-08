@@ -601,13 +601,19 @@ if ("serviceWorker" in navigator) {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
 
-  onAuthStateChanged(auth, (user) => {
-    if (user) {
-      console.log("FRAME user logged in:", user.email);
-    } else {
-      console.log("No user logged in.");
-    }
-  });
+onAuthStateChanged(auth, (user) => {
+  window.frameUser = user;
+
+  if (user) {
+    console.log("FRAME user logged in:", user.email);
+  } else {
+    console.log("No user logged in.");
+  }
+
+  if (typeof render === "function") {
+    render();
+  }
+});
 
   window.frameAuth = {
     auth,
